@@ -1,0 +1,473 @@
+/* app/globals.css */
+
+:root {
+  --bg-gradient-start: #141517;
+  --bg-gradient-end: #1e2022;
+  --card-bg: rgba(30, 32, 35, 0.75);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f1f3f5;
+  --text-secondary: #adb5bd;
+  --text-muted: #868e96;
+  
+  /* Muted classroom aesthetic - school desk wood tones and formal slate */
+  --accent-wood: #8c7662;
+  --accent-wood-hover: #a18b76;
+  --accent-wood-active: #766250;
+  
+  --accent-slate: #495057;
+  --accent-slate-hover: #5c646c;
+  
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  
+  --timer-color: #8c7662;
+  --timer-warning-color: #a63e3e;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at center, var(--bg-gradient-end) 0%, var(--bg-gradient-start) 100%);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base body transition for subtle screen flash */
+body.flash-red {
+  animation: redVignette 0.8s ease-out;
+}
+
+@keyframes redVignette {
+  0% {
+    box-shadow: inset 0 0 100px rgba(166, 62, 62, 0.6);
+    filter: brightness(0.7);
+  }
+  100% {
+    box-shadow: inset 0 0 0px rgba(166, 62, 62, 0);
+    filter: brightness(1);
+  }
+}
+
+/* Text Flicker animations */
+
+/* One-shot quick flicker during screen transition */
+@keyframes quickFlicker {
+  0%, 100% { opacity: 1; }
+  12% { opacity: 0.1; }
+  14% { opacity: 0.85; }
+  28% { opacity: 0.05; }
+  30% { opacity: 0.9; }
+  35% { opacity: 0.3; }
+  45% { opacity: 0.95; }
+  50% { opacity: 0.0; }
+  55% { opacity: 0.8; }
+  72% { opacity: 0.15; }
+  75% { opacity: 1; }
+}
+
+.flicker-transition {
+  animation: quickFlicker 0.6s ease-in-out;
+}
+
+/* Continuous eerie flicker for the second half */
+@keyframes eerieFlicker {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 0px transparent); }
+  4% { opacity: 0.85; }
+  6% { opacity: 0.4; }
+  8% { opacity: 0.9; }
+  22% { opacity: 0.95; }
+  23% { opacity: 0.6; }
+  24% { opacity: 0.85; }
+  40% { opacity: 1; }
+  41% { opacity: 0.3; }
+  42% { opacity: 0.7; }
+  43% { opacity: 0.2; }
+  45% { opacity: 0.9; }
+  70% { opacity: 0.95; }
+  71% { opacity: 0.45; }
+  72% { opacity: 0.9; }
+}
+
+.flicker-continuous {
+  animation: eerieFlicker 4s infinite;
+}
+
+/* Formal quiet classroom atmosphere layout */
+.main-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  position: relative;
+}
+
+/* Subtle background overlay to feel like a quiet twilight room */
+.main-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(140, 118, 98, 0.03) 0%, rgba(20, 21, 23, 0) 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Base Card structure with elegant border & shadow */
+.mendan-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 520px;
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 48px 40px;
+  box-shadow: 0 20px 40px var(--shadow-color), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Title Header - Formal, quiet, clean typography */
+.mendan-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-indent: 0.25em; /* Center offset fix for letter-spacing */
+  color: var(--text-primary);
+  margin-bottom: 32px;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.mendan-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 1px;
+  background: var(--accent-wood);
+  opacity: 0.7;
+}
+
+/* Message Container */
+.mendan-message {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 48px;
+  letter-spacing: 0.08em;
+  font-weight: 300;
+}
+
+/* Formal Waiting Room Status Dot */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  letter-spacing: 0.05em;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-wood);
+  box-shadow: 0 0 8px var(--accent-wood);
+  animation: pulse 2.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Countdown Timer Styles */
+.timer-container {
+  width: 100%;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.timer-text-container {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.timer-seconds {
+  font-weight: 600;
+  font-family: monospace;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.timer-seconds.warning {
+  color: var(--timer-warning-color);
+  animation: textFlicker 0.5s infinite alternate;
+}
+
+.timer-bar-bg {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.timer-bar-fill {
+  height: 100%;
+  background-color: var(--timer-color);
+  width: 100%;
+  transition: width 1s linear, background-color 0.3s ease;
+  transform-origin: left;
+}
+
+.timer-bar-fill.warning {
+  background-color: var(--timer-warning-color);
+}
+
+@keyframes textFlicker {
+  0% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* Buttons and Controls */
+.btn-primary {
+  width: 100%;
+  max-width: 240px;
+  padding: 14px 28px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  color: var(--text-primary);
+  background-color: transparent;
+  border: 1px solid var(--accent-wood);
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--accent-wood);
+  z-index: -1;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary:hover {
+  border-color: var(--accent-wood-hover);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(140, 118, 98, 0.2);
+}
+
+.btn-primary:hover::before {
+  transform: translateY(0);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Conversation Screen Specific Styles */
+.teacher-area {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 36px;
+  border-left: 2px solid var(--accent-wood);
+  padding-left: 20px;
+}
+
+.teacher-area.timeout-mode {
+  border-left-color: var(--timer-warning-color);
+}
+
+.teacher-label {
+  font-size: 0.8rem;
+  color: var(--accent-wood);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.teacher-label.timeout-mode {
+  color: var(--timer-warning-color);
+}
+
+.teacher-speech {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  font-weight: 400;
+}
+
+.options-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-btn {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 0.95rem;
+  text-align: left;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.05em;
+  position: relative;
+}
+
+.option-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--accent-wood-hover);
+  color: var(--text-primary);
+  padding-left: 24px;
+}
+
+.option-btn:active {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.option-btn.selected {
+  background: rgba(140, 118, 98, 0.1);
+  border-color: var(--accent-wood);
+  color: var(--text-primary);
+  padding-left: 24px;
+}
+
+.option-btn.selected.timeout-mode {
+  background: rgba(166, 62, 62, 0.15);
+  border-color: var(--timer-warning-color);
+}
+
+/* Selected choice feedback */
+.feedback-box {
+  margin-top: 24px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.feedback-alert {
+  color: var(--timer-warning-color);
+  font-weight: 400;
+  margin-top: 8px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Climax Blackout Overlay Screen */
+.blackout-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 3s ease-in-out;
+}
+
+.blackout-screen.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.blackout-text {
+  color: #ffffff;
+  font-size: 1.2rem;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+  text-align: center;
+  font-weight: 300;
+  opacity: 0;
+  /* Delayed fade-in starts after the 3s screen blackout completes */
+  transition: opacity 2s ease-in-out 3s;
+}
+
+.blackout-screen.active .blackout-text {
+  opacity: 1;
+}
+
+/* TV Static Noise Screen Overlay */
+.screen-static-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9990;
+  opacity: 0.22; /* Clean blend opacity */
+  pointer-events: none;
+  object-fit: cover;
+  mix-blend-mode: screen;
+}
